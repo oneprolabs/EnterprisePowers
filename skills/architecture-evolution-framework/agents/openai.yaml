@@ -1,0 +1,4 @@
+interface:
+  display_name: Architecture Evolution Framework
+  short_description: Move symptoms to root cause, owner layer, architecture boundary, and validated action.
+  primary_color: '#334155'

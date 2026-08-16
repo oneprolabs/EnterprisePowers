@@ -1,0 +1,15 @@
+interface:
+  display_name: Architecture Governance
+  short_description: Govern architecture decisions, operational contracts, freeze,
+    and change control
+  default_prompt: Use $architecture-governance to decide whether a change should reopen
+    architecture and what proof is required.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

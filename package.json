@@ -1,0 +1,24 @@
+{
+  "name": "enterprise-powers",
+  "version": "0.1.0",
+  "description": "Installable agent skills for enterprise architecture, governance, and human-model collaboration.",
+  "type": "module",
+  "bin": {
+    "enterprise-powers": "bin/enterprise-powers.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "install:codex": "node bin/enterprise-powers.mjs install --target codex",
+    "install:claude": "node bin/enterprise-powers.mjs install --target claude"
+  },
+  "license": "UNLICENSED"
+}
+
