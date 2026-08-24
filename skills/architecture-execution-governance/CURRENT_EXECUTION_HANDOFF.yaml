@@ -1,0 +1,52 @@
+handoff_version: "1"
+updated_at: "<YYYY-MM-DDTHH:MM:SSZ>"
+updated_by: "<executor-or-agent>"
+
+current_proven_state:
+  summary: "<what is known to be true now>"
+  evidence_level: "<E0 | E1 | E2 | E3 | E4 | E5>"
+  supporting_refs:
+    - "<path-or-reference>"
+
+blockers:
+  - id: "<blocker-id-or-none>"
+    description: "<blocking condition>"
+    authority_needed: "<role-or-team-or-none>"
+    status: "<open | resolved | unknown>"
+
+last_execution_changes:
+  - id: "<change-id-or-none>"
+    description: "<what changed>"
+    changed_refs:
+      - "<path-or-reference>"
+    evidence:
+      - "<validation-or-inspection-result>"
+
+must_not_change_constraints:
+  - "<constraint that remains protected>"
+
+canonical_runtime_context_refs:
+  architecture_baseline:
+    - "<path-or-reference>"
+  runtime:
+    - "<path-or-reference>"
+  configuration:
+    - "<path-or-reference>"
+  handoff:
+    - "CURRENT_EXECUTION_HANDOFF.yaml"
+
+next_valid_action:
+  action: "<single next valid action>"
+  owner_layer: "<architecture | runtime | integration | validation | operations | documentation | user-acceptance>"
+  allowed_write_scope:
+    - "<path-or-surface>"
+  stop_conditions:
+    - "<condition that should stop execution>"
+
+validation_status:
+  status: "<not-started | passed | failed | partial | blocked>"
+  required_evidence_level: "<E1 | E2 | E3 | E4 | E5>"
+  checks_run:
+    - "<check-or-none>"
+  remaining_checks:
+    - "<check-or-none>"

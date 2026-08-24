@@ -1,0 +1,106 @@
+profile_version: "1"
+project:
+  name: "<project-name>"
+  status: "<active | paused | archived | unknown>"
+  description: "<short factual project description>"
+
+architecture:
+  baseline:
+    - "<path-or-reference-to-accepted-architecture-baseline>"
+  mode: "<evolution | governance | implementation | repair | validation | handoff | unknown>"
+  latest_approved_intent: "<latest approved user or authority intent>"
+
+canonical_runtime_authority:
+  current_runtime:
+    - "<workspace | repository | environment | artifact set | unknown>"
+  runtime_owner: "<role-or-team>"
+  production_owner: "<role-or-team>"
+
+configuration_authority:
+  canonical_config_refs:
+    - "<path-or-reference-to-canonical-config>"
+  config_owner: "<role-or-team>"
+  write_authority: "<who-or-what-may-change-canonical-config>"
+
+active_build_target:
+  name: "<target-name>"
+  purpose: "<what this execution is building or changing>"
+  entrypoints:
+    - "<runtime-entrypoint-or-command>"
+
+canonical_paths:
+  architecture_baseline:
+    - "<path>"
+  current_runtime:
+    - "<path>"
+  current_handoff:
+    - "CURRENT_EXECUTION_HANDOFF.yaml"
+  configuration:
+    - "<path>"
+  validation_artifacts:
+    - "<path>"
+
+capabilities_to_preserve:
+  - id: "<capability-id>"
+    owner_layer: "<architecture | runtime | integration | validation | operations | documentation | user-acceptance>"
+    contract: "<path-or-reference-to-contract>"
+    preservation_requirement: "<what must continue to work>"
+
+deprecated_or_archived_artifacts:
+  - id: "<artifact-id>"
+    path: "<path>"
+    status: "<deprecated | archived | superseded>"
+    replacement: "<path-or-none>"
+    authority: "<who-approved-this-status>"
+
+authority_boundaries:
+  owner_layers:
+    architecture: "<role-or-team>"
+    runtime: "<role-or-team>"
+    integration: "<role-or-team>"
+    validation: "<role-or-team>"
+    operations: "<role-or-team>"
+    documentation: "<role-or-team>"
+    user_acceptance: "<role-or-team>"
+  authority_holders:
+    - role: "<role>"
+      authority:
+        - "<accept | amend | freeze | deprecate | release | write-canonical-state>"
+
+allowed_write_scope:
+  paths:
+    - "<path-or-surface-this-run-may-modify>"
+  external_systems:
+    - "<system-or-none>"
+  notes: "<scope notes>"
+
+forbidden_changes:
+  - "<change-that-must-not-be-made-without-explicit-authority>"
+
+evidence_and_validation_requirements:
+  required_evidence_level: "<E1 | E2 | E3 | E4 | E5>"
+  required_checks:
+    - "<deterministic-check-or-inspection>"
+  completion_claim_allowed_when:
+    - "<condition-required-before-claiming-complete>"
+  validation_owner: "<role-or-team>"
+
+skill_chain:
+  required:
+    - "onepro-collaboration-gate"
+    - "ai-collaboration-operating-framework"
+    - "architecture-evolution-framework"
+    - "architecture-governance"
+    - "architecture-execution-governance"
+  unavailable_skill_rule: "stop; do not proceed by memory or assumption"
+
+handoff:
+  location: "CURRENT_EXECUTION_HANDOFF.yaml"
+  required_fields:
+    - "current_proven_state"
+    - "blockers"
+    - "last_execution_changes"
+    - "must_not_change_constraints"
+    - "canonical_runtime_context_refs"
+    - "next_valid_action"
+    - "validation_status"
